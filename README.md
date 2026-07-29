@@ -46,29 +46,6 @@ rm -f coco_lvis_icl_vit_huge.pth.part_*
 
 ---
 
-## 📂 Target Directory Structure
-
-Ensure the extracted `.pth` weight files are placed under `src/media/weights/` in your platform repository:
-
-```
-auto-is-platform/
-└── src/
-    └── media/
-        └── weights/
-            ├── ucfr_sbd_base.pth
-            └── coco_lvis_icl_vit_huge.pth
-```
-
----
-
-## 🔗 Platform Compatibility
-
-These model weights support:
-- **`auto-is-platform_noAI_labelling`** (Base Interactive Segmentation Platform)
-- **`auto-is-platform_noAI_labelling_advanced`** (Advanced Platform with SAM Active Learning)
-- **`auto-is-platform_triso`** (TRISO Nuclear Fuel Microscopy & Large Ingestion Suite)
-
----
 
 ## 📄 Citation & Attribution
 
@@ -82,8 +59,8 @@ If you use these pre-trained model weights or algorithms in your research, pleas
 ```bibtex
 @article{cfr_icl2023,
   title={CFR-ICL: Cascade-Forward Refinement with Iterative Click Loss for Interactive Image Segmentation},
-  author={Danquah-Darko, Elijah and others},
-  journal={arXiv preprint arXiv:2303.05620},
+  author={Shoukun Sun and others},
+  journal={arXiv arXiv:2303.05620},
   year={2023},
   url={https://arxiv.org/abs/2303.05620}
 }
