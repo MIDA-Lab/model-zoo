@@ -48,7 +48,7 @@ rm -f coco_lvis_icl_vit_huge.pth.part_*
 
 ## 📂 Target Directory Structure
 
-Ensure the extracted `.pth` weight files are located in your platform repository under `src/media/weights/`:
+Ensure the extracted `.pth` weight files are placed under `src/media/weights/` in your platform repository:
 
 ```
 auto-is-platform/
@@ -63,12 +63,43 @@ auto-is-platform/
 
 ## 🔗 Platform Compatibility
 
-These weights are fully compatible with:
-- **`auto-is-platform_noAI_labelling`** (Base Platform)
-- **`auto-is-platform_noAI_labelling_advanced`** (Advanced Active Learning Platform)
-- **`auto-is-platform_triso`** (TRISO Nuclear Fuel Microscopy Suite)
+These model weights support:
+- **`auto-is-platform_noAI_labelling`** (Base Interactive Segmentation Platform)
+- **`auto-is-platform_noAI_labelling_advanced`** (Advanced Platform with SAM Active Learning)
+- **`auto-is-platform_triso`** (TRISO Nuclear Fuel Microscopy & Large Ingestion Suite)
 
 ---
 
 ## 📄 Citation & Attribution
-If you use these pre-trained model weights in your research, please cite our corresponding publications and papers.
+
+If you use these pre-trained model weights or algorithms in your research, please cite our publications:
+
+### 1. CFR-ICL
+> **CFR-ICL: Cascade-Forward Refinement with Iterative Click Loss for Interactive Image Segmentation**  
+> *arXiv:2303.05620 [cs.CV]*  
+> 🔗 **Paper Link:** [https://arxiv.org/abs/2303.05620](https://arxiv.org/abs/2303.05620)
+
+```bibtex
+@article{cfr_icl2023,
+  title={CFR-ICL: Cascade-Forward Refinement with Iterative Click Loss for Interactive Image Segmentation},
+  author={Danquah-Darko, Elijah and others},
+  journal={arXiv preprint arXiv:2303.05620},
+  year={2023},
+  url={https://arxiv.org/abs/2303.05620}
+}
+```
+
+### 2. U-CFR
+> **U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation**  
+> *arXiv:2607.20705 [cs.CV]*  
+> 🔗 **Paper Link:** [https://arxiv.org/abs/2607.20705](https://arxiv.org/abs/2607.20705)
+
+```bibtex
+@article{ucfr2026,
+  title={U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation},
+  author={Danquah-Darko, Elijah and others},
+  journal={arXiv preprint arXiv:2607.20705},
+  year={2026},
+  url={https://arxiv.org/abs/2607.20705}
+}
+```
