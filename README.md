@@ -68,15 +68,37 @@ If you use these pre-trained model weights or algorithms in your research, pleas
 
 ### 2. U-CFR
 > **U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation**  
-> *arXiv:2607.20705 [cs.CV]*  
-> 🔗 **Paper Link:** [https://arxiv.org/abs/2607.20705](https://arxiv.org/abs/2607.20705)
+> *Pattern Recognition (Lecture Notes in Computer Science, Springer Nature Switzerland, 2027)*  
+> 🔗 **DOI Link:** [https://doi.org/10.1007/978-3-032-31666-0_42](https://doi.org/10.1007/978-3-032-31666-0_42) | 🔗 **arXiv Link:** [https://arxiv.org/abs/2607.20705](https://arxiv.org/abs/2607.20705)
+
+If you find U-CFR useful in your research, please cite our paper:
 
 ```bibtex
-@article{ucfr2026,
-  title={U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation},
-  author={Danquah-Darko, Elijah and others},
-  journal={arXiv preprint arXiv:2607.20705},
-  year={2026},
-  url={https://arxiv.org/abs/2607.20705}
+@InProceedings{10.1007/978-3-032-31666-0_42,
+  author    = {Danquah Darko, Elijah and Xian, Min and Soule, Terence and Yao, Tiankai and William Anderson, Matthew},
+  editor    = {De Marsico, Maria and Ho, Tin Kam and Jurie, Frederic and Liu, Cheng-Lin and Lopresti, Daniel and Nystr{\"o}m, Ingela and Ogier, Jean-Marc and Ross, Arun and Wang, Liang},
+  title     = {U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation},
+  booktitle = {Pattern Recognition},
+  series    = {Lecture Notes in Computer Science},
+  year      = {2027},
+  publisher = {Springer Nature Switzerland},
+  address   = {Cham},
+  pages     = {645--660},
+  doi       = {10.1007/978-3-032-31666-0_42},
+  url       = {https://doi.org/10.1007/978-3-032-31666-0_42},
+  isbn      = {978-3-032-31666-0}
 }
 ```
+
+Or cite the arXiv preprint:
+
+```bibtex
+@article{danquahdarko2026ucfr,
+  title     = {U-CFR: Uncertainty-Guided Cascade Forward Refinement for Interactive Segmentation},
+  author    = {Danquah Darko, Elijah and Xian, Min and Soule, Terence and Yao, Tiankai and William Anderson, Matthew},
+  journal   = {arXiv preprint arXiv:2607.20705},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2607.20705}
+}
+```
+
