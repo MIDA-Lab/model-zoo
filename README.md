@@ -33,16 +33,39 @@ wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/coco_lvis_ic
 ```
 
 ### 2. Reassemble Split Weights
-Because `coco_lvis_icl_vit_huge.pth` exceeds standard GitHub asset size thresholds, it is distributed in two parts (`.part_aa` and `.part_ab`). Run the following command to combine them into the complete PyTorch checkpoint:
+Because `coco_lvis_icl_vit_huge.pth` exceeds standard GitHub asset size thresholds, it is distributed in two parts (`.part_aa` and `.part_ab`). Combine them into the complete PyTorch checkpoint:
 
+#### On Linux / macOS:
 ```bash
+cd src/media/weights
 cat coco_lvis_icl_vit_huge.pth.part_* > coco_lvis_icl_vit_huge.pth
-```
-
-*(Optional) You may safely clean up the `.part_*` files after reassembly:*
-```bash
 rm -f coco_lvis_icl_vit_huge.pth.part_*
 ```
+
+#### On Windows:
+> [!WARNING]
+> Do **not** use `cat ... > ...` in Windows PowerShell! PowerShell's `>` redirection re-encodes binary files as UTF-16 text with a Byte Order Mark (`\xff\xfe`), which corrupts the checkpoint and causes `_pickle.UnpicklingError: invalid load key, '\xff'`. Always use binary concatenation:
+
+* **Command Prompt (`cmd.exe`):**
+  ```cmd
+  cd src\media\weights
+  copy /b coco_lvis_icl_vit_huge.pth.part_aa + coco_lvis_icl_vit_huge.pth.part_ab coco_lvis_icl_vit_huge.pth
+  del coco_lvis_icl_vit_huge.pth.part_*
+  ```
+
+* **PowerShell:**
+  ```powershell
+  cd src\media\weights
+  cmd.exe /c "copy /b coco_lvis_icl_vit_huge.pth.part_aa + coco_lvis_icl_vit_huge.pth.part_ab coco_lvis_icl_vit_huge.pth"
+  Remove-Item coco_lvis_icl_vit_huge.pth.part_*
+  ```
+
+* **Git Bash on Windows:**
+  ```bash
+  cd src/media/weights
+  cat coco_lvis_icl_vit_huge.pth.part_aa coco_lvis_icl_vit_huge.pth.part_ab > coco_lvis_icl_vit_huge.pth
+  rm -f coco_lvis_icl_vit_huge.pth.part_*
+  ```
 
 ---
 
