@@ -1,0 +1,12 @@
+# Ignore local model weight binaries and split checkpoint parts
+weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.part_*
+
+# OS metadata
+.DS_Store
