@@ -8,10 +8,17 @@ Welcome to the **MIDA-Lab Model Zoo**, the central public repository hosting pre
 
 All official model weights are hosted on the **[v1.0.0 Release Page](https://github.com/MIDA-Lab/model-zoo/releases/tag/v1.0.0)**.
 
-| Model File | Description | Size | File Structure |
-| :--- | :--- | :--- | :--- |
-| **`ucfr_sbd_base.pth`** | Base Interactive Segmentation Model (SBD Trained) | ~378 MB | Single `.pth` asset |
-| **`coco_lvis_icl_vit_huge.pth`** | ViT-Huge Backbone Interactive Segmentation Model | ~2.5 GB | Split Assets (`.part_aa` & `.part_ab`) |
+| Model File | Description | Size | File Structure | Target Path |
+| :--- | :--- | :--- | :--- | :--- |
+| **`ucfr_sbd_base.pth`** | Base Interactive Segmentation Model (SBD Trained) | ~378 MB | Single `.pth` asset | `src/media/weights/ucfr_sbd_base.pth` |
+| **`coco_lvis_icl_vit_huge.pth`** | ViT-Huge Backbone Interactive Segmentation Model | ~2.5 GB | Split Assets (`.part_aa` & `.part_ab`) | `src/media/weights/coco_lvis_icl_vit_huge.pth` |
+| **`anerbc_gold_icl_ft_v1.pth`** | ICL ViT-Huge Fine-Tuned on Approved AneRBC Gold Images | ~2.5 GB | Split Assets (`.part_aa` & `.part_ab`) | `src/media/weights/fine_tuned/anerbc_gold_icl_ft_v1.pth` |
+| **`mtisnet.pt`** | Legacy MTISNet Segmentation Checkpoint | ~197 MB | Single `.pt` asset | `src/media/weights/mtisnet.pt` |
+| **`mtisnet_rbc.pt`** | Legacy MTISNet RBC Segmentation Checkpoint | ~197 MB | Single `.pt` asset | `src/media/weights/mtisnet_rbc.pt` |
+| **`mtisv2_rbc_recall_v1_run2_565672ff_autois.pt`** | MTIS-v2 RBC Recall v1 Native-Scale Checkpoint | ~197 MB | Single `.pt` asset | `src/media/weights/mtisv2_rbc_recall_v1_run2_565672ff_autois.pt` |
+
+> [!NOTE]
+> If you keep all downloaded weights centrally in `model-zoo/weights/` and mount them read-only via `docker-compose.override.yaml` (used in `auto-is-platform_*`), keep `anerbc_gold_icl_ft_v1.pth` inside `model-zoo/weights/` and mount it to `/app/media/weights/fine_tuned/anerbc_gold_icl_ft_v1.pth:ro`.
 
 ---
 
@@ -23,6 +30,7 @@ You can download assets manually from the [v1.0.0 Release Page](https://github.c
 ```bash
 # Navigate to your platform's weights directory
 cd src/media/weights/
+mkdir -p fine_tuned
 
 # Download UCFR Base Model
 wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/ucfr_sbd_base.pth
@@ -30,16 +38,26 @@ wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/ucfr_sbd_bas
 # Download ViT-Huge Model Parts
 wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/coco_lvis_icl_vit_huge.pth.part_aa
 wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/coco_lvis_icl_vit_huge.pth.part_ab
+
+# Download Optional Fine-Tuned & Automated Labeling Weights
+wget -P fine_tuned https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/anerbc_gold_icl_ft_v1.pth.part_aa
+wget -P fine_tuned https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/anerbc_gold_icl_ft_v1.pth.part_ab
+wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/mtisnet.pt
+wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/mtisnet_rbc.pt
+wget https://github.com/MIDA-Lab/model-zoo/releases/download/v1.0.0/mtisv2_rbc_recall_v1_run2_565672ff_autois.pt
 ```
 
 ### 2. Reassemble Split Weights
-Because `coco_lvis_icl_vit_huge.pth` exceeds standard GitHub asset size thresholds, it is distributed in two parts (`.part_aa` and `.part_ab`). Combine them into the complete PyTorch checkpoint:
+Because `coco_lvis_icl_vit_huge.pth` and `anerbc_gold_icl_ft_v1.pth` exceed standard GitHub asset size thresholds (2 GB per asset), each is distributed in two parts (`.part_aa` and `.part_ab`). Combine them into the full PyTorch checkpoints:
 
 #### On Linux / macOS:
 ```bash
 cd src/media/weights
 cat coco_lvis_icl_vit_huge.pth.part_* > coco_lvis_icl_vit_huge.pth
 rm -f coco_lvis_icl_vit_huge.pth.part_*
+
+cat fine_tuned/anerbc_gold_icl_ft_v1.pth.part_* > fine_tuned/anerbc_gold_icl_ft_v1.pth
+rm -f fine_tuned/anerbc_gold_icl_ft_v1.pth.part_*
 ```
 
 #### On Windows:
@@ -51,6 +69,8 @@ rm -f coco_lvis_icl_vit_huge.pth.part_*
   cd src\media\weights
   copy /b coco_lvis_icl_vit_huge.pth.part_aa + coco_lvis_icl_vit_huge.pth.part_ab coco_lvis_icl_vit_huge.pth
   del coco_lvis_icl_vit_huge.pth.part_*
+  copy /b fine_tuned\anerbc_gold_icl_ft_v1.pth.part_aa + fine_tuned\anerbc_gold_icl_ft_v1.pth.part_ab fine_tuned\anerbc_gold_icl_ft_v1.pth
+  del fine_tuned\anerbc_gold_icl_ft_v1.pth.part_*
   ```
 
 * **PowerShell:**
@@ -58,6 +78,8 @@ rm -f coco_lvis_icl_vit_huge.pth.part_*
   cd src\media\weights
   cmd.exe /c "copy /b coco_lvis_icl_vit_huge.pth.part_aa + coco_lvis_icl_vit_huge.pth.part_ab coco_lvis_icl_vit_huge.pth"
   Remove-Item coco_lvis_icl_vit_huge.pth.part_*
+  cmd.exe /c "copy /b fine_tuned\anerbc_gold_icl_ft_v1.pth.part_aa + fine_tuned\anerbc_gold_icl_ft_v1.pth.part_ab fine_tuned\anerbc_gold_icl_ft_v1.pth"
+  Remove-Item fine_tuned\anerbc_gold_icl_ft_v1.pth.part_*
   ```
 
 * **Git Bash on Windows:**
@@ -65,6 +87,8 @@ rm -f coco_lvis_icl_vit_huge.pth.part_*
   cd src/media/weights
   cat coco_lvis_icl_vit_huge.pth.part_aa coco_lvis_icl_vit_huge.pth.part_ab > coco_lvis_icl_vit_huge.pth
   rm -f coco_lvis_icl_vit_huge.pth.part_*
+  cat fine_tuned/anerbc_gold_icl_ft_v1.pth.part_aa fine_tuned/anerbc_gold_icl_ft_v1.pth.part_ab > fine_tuned/anerbc_gold_icl_ft_v1.pth
+  rm -f fine_tuned/anerbc_gold_icl_ft_v1.pth.part_*
   ```
 
 ---
